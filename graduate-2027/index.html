@@ -65,7 +65,7 @@ small{font-size:14px}
 
 /* الختام: ظلها على الستارة، تدور دورة وحدة */
 #fin,#foot{display:none}.done #fin{display:block}
-#fin{position:relative;height:100svh;min-height:480px;overflow:hidden;background:#8f7560}
+#fin{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;height:100svh;min-height:480px;overflow:hidden;background:#8f7560}
 #fin canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
 #fin::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#efe5d1,#efe5d100);pointer-events:none}
 @media (min-aspect-ratio:4/5){#fin canvas{width:auto;left:50%;transform:translateX(-50%);aspect-ratio:9/16;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
@@ -718,6 +718,9 @@ const sim=()=>{now+=1/60;time=now;write();const f=q('fall');SHD.lift=finger&&q('
  if(Cap&&q('toss')>=0&&q('open')<9)Cap.pose(capAt(q('toss'),q('toss')-1.55),1/60);if(auto&&q('open')>19)api.pull();{const g=finger&&st.pull==null&&q('open')>4.4?finger.pull||0:0;tug+=(g-tug)*.25}if(q('pull')>5.4)once('end',1,end);if(window.TWT!=null&&!FILM&&finOn){TWT+=1/60;SHD.tw.step(TWT)}};
 // الختام: تبدا الدورة لما توصل الشاشة لها، وتنعاد لو رجعوا لها
 let finOn=false;const fin=()=>{SHD.tw.reset();window.TWT=-1.9;finOn=true;Snd.music('twirl');Snd.play('twirl')};
+// يدورونها بإصبعهم: سحبة على الجنب، أو لمسة عليها
+{let g=null;const F=$('fin'),go=()=>{if(!finOn||window.TWT>.9&&window.TWT<5.6)return;SHD.tw.reset();window.TWT=.9;Snd.start();Snd.play('twirl')};
+ F.onpointerdown=e=>{g=[e.clientX,e.clientY]};F.onpointermove=e=>{if(!g)return;const x=Math.abs(e.clientX-g[0]);if(x>34&&x>Math.abs(e.clientY-g[1])*1.4){g=null;go()}};F.onpointerup=e=>{if(g&&Math.hypot(e.clientX-g[0],e.clientY-g[1])<9)go();g=null};F.onpointercancel=()=>{g=null}}
 for(let i=0;i<150;i++){time=-2.5+i/60;cloth();chain()}
 /* الكاميرا: تغطي الشاشة، وبعدها تقرّب على البطاقة */
 const stage=$('stage'),cam=$('cam');let doneV=false,RH=2000,vw=1,vh=1,base,z0;const size=()=>{vw=stage.clientWidth;vh=doneV?innerHeight:stage.clientHeight;const tall=vw/vh<.8;base=tall?Math.max(vw/1080,vh/1920):vh/1920;z0=tall?vw/930:Math.min(vw,560)/930;if(doneV)stage.style.height=RH*z0+'px'};
@@ -736,7 +739,7 @@ const draw=()=>{const t=now,f=q('fall'),g=q('grow'),h=q('toss'),o=q('open');
  if(f<0&&!held&&t>1&&ready()&&!FILM){const c=((t-1)%2.8)/2.8,k=at(CORD+150);dot(tx,k[0],k[1]+20+170*S(.25,.8,c),S(0,.2,c)*(1-S(.75,.95,c)),1)}
  if(!FILM&&f>6.5&&g<0){const c=((t-st.fall)%2.2)/2.2;dot(tx,560,1290,.8,.8+.1*Math.sin(t*4));ring(tx,560,1290,c,.8)}
  if(!FILM&&g>5.4&&h<0&&!finger){const c=((t-st.grow)%2.4)/2.4;dot(tx,760,mix(1050,760,S(.2,.75,c)),S(0,.2,c)*(1-S(.72,.95,c)),1)}
- if(finger&&o<0)dot(tx,finger.x,finger.y,1,1);
+ if(finger&&o<0&&!window.NODOT)dot(tx,finger.x,finger.y,1,1);
  if(Cap){const v=h>.04&&h<3.5;Cap.cv.style.visibility=v?'visible':'hidden';if(v&&o<8){Cap.cv.style.opacity=S(.04,.16,h)*(1-S(3.0,3.4,h));Cap.draw(h<CROSS)}}
  $('room').style.visibility=o>.6?'visible':'hidden';
  if(o>.6){const k=S(1.2,2.7,o);$('frame').style.opacity=k;$('frame').style.transform=k<1?`translateY(${34*(1-k)}px) scale(${.95+.05*k})`:'';const p=q('pull');sun(p);if(LV&&(scrollY<900||FILM))LV.draw(o);$('warm').style.opacity=S(.8,2.4,o)*(.62-.27*S(6,14,o));if(RB&&(scrollY<700||FILM)){const e=p<0?0:cl(p/2.5),sl=p<0?tug*.16:tug0*.16+2.4*(e*e*(1.6-.6*e));if(p<2.5)RB.draw(o,S(2.1,5,o),sl,S(2.1,2.4,o));else RB.draw(o,S(5.6,8.6,p),0,S(5.6,5.9,p))}
