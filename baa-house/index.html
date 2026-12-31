@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>نقطة الباء الضائعة</title>
+<meta name="description" content="لعبة ثلاثية الأبعاد: نتمشى في بيت الباء ونبحث عن كلماته ونقطته الضائعة"><meta property="og:title" content="نقطة الباء الضائعة"><meta property="og:description" content="لعبة حرف اليوم، تصميم @thetamm.ae"><meta property="og:image" content="https://123beera.github.io/baa-house/cover.jpg"><meta name="theme-color" content="#bfe3f5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23e8336d'/></svg>">
+<style>
+@font-face{font-family:Baloo;src:url(baloo.woff2);font-weight:800}
+@font-face{font-family:Changa;src:url(changa.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200F,U+FE70-FEFF}
+@font-face{font-family:Changa;src:url(changal.woff2);font-weight:700;unicode-range:U+0020-00FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:root{--ink:#123f45;--teal:#1f8a8a;--pink:#e8336d;--cream:#fff8ea;--gold:#f2b136}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f5;font-family:Changa,sans-serif;font-weight:700;color:var(--ink);overscroll-behavior:none;position:fixed;inset:0}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;border:0;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.b{font-family:Baloo}
+#slots{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;justify-content:center;gap:clamp(3px,1vw,10px);pointer-events:none;transition:.5s;transition-property:transform,opacity}
+#slots i{flex:0 1 62px;aspect-ratio:1;border-radius:50%;background:rgba(255,248,234,.55);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;overflow:hidden;transition:background .4s,transform .4s}
+#slots img{width:84%;filter:brightness(0) opacity(.28);transition:filter .5s}
+#slots i.on{background:var(--cream);border-color:var(--gold);animation:pop .6s}#slots i.on img{filter:none}
+@keyframes pop{40%{transform:scale(1.35)}}
+.off{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .35s,visibility 0s .35s!important}
+#say{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + clamp(66px,17vw,98px));width:max-content;max-width:min(88vw,560px);background:var(--cream);border-radius:22px;padding:9px 20px 11px;font-size:clamp(17px,4.6vw,24px);line-height:1.5;text-align:center;pointer-events:none;transition:opacity .35s}
+#say.low{top:auto;bottom:calc(env(safe-area-inset-bottom) + 13vh);font-size:clamp(24px,7vw,34px)}
+#say b{color:var(--pink)}
+#word{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 9vh);text-align:center;pointer-events:none;transition:opacity .35s}
+#word span.w{display:inline-block;font-family:Baloo;font-size:clamp(84px,25vw,170px);line-height:1.25;color:#fff;padding:0 22px;text-shadow:0 2px 16px rgba(8,50,56,.7)}
+#word em{font-style:normal;color:#ffd04a}
+#word.no span.w{font-size:clamp(58px,16vw,110px)}#word.no em{color:#9fe3e0}
+#word small{display:block;font-size:clamp(17px,4.6vw,24px);color:#fff}
+#ctl{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 20px);left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;transition:opacity .35s}
+#ctl button{pointer-events:auto;border-radius:50%;background:var(--cream);display:grid;place-items:center;touch-action:none}
+#go{width:92px;height:92px;border:5px solid var(--pink)!important}#go:active,#go.on{background:var(--pink)}#go:active path,#go.on path{fill:#fff}
+#hint{width:66px;height:66px;border:4px solid var(--teal)!important}
+#start,#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .5s}
+#start{justify-content:space-between;padding:calc(env(safe-area-inset-top) + 7vh) 20px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(rgba(14,70,80,.62),rgba(14,70,80,0) 42%,rgba(14,70,80,0) 58%,rgba(14,70,80,.62))}
+#start h1{font-family:Baloo;font-size:clamp(46px,13.5vw,92px);line-height:1.12;margin:0;color:#fff;font-weight:800}#start h1 u{text-decoration:none;color:#ffd04a}
+#start p{margin:6px 0 0;color:#fff;font-size:clamp(18px,4.8vw,26px)}
+.big{font-family:Baloo!important;font-size:clamp(28px,7.4vw,40px)!important;background:var(--pink);color:#fff!important;border-radius:99px;padding:8px 44px 12px;box-shadow:0 7px 0 #a81a48}.big:active{transform:translateY(5px);box-shadow:0 2px 0 #a81a48}
+.by{direction:ltr;color:#fff;font-size:16px;margin-top:16px}
+#load{width:210px;height:12px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden;margin:26px auto}#load i{display:block;height:100%;width:0;background:#ffd04a;transition:width .3s}
+#end{justify-content:center;padding:20px;background:rgba(12,62,70,.62);overflow:auto}
+#card{background:var(--cream);border-radius:30px;padding:20px 18px 24px;width:min(94vw,560px);margin:auto}
+#card h2{font-family:Baloo,Changa,sans-serif;font-weight:800;font-size:clamp(34px,9.5vw,54px);line-height:1.2;margin:0;color:var(--pink)}#card p{margin:2px 0 14px;font-size:18px}
+#gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}#gr button{background:#fff;border-radius:18px;padding:6px 2px 8px;font-size:clamp(16px,4.4vw,21px)}#gr img{width:74%;display:block;margin:0 auto}#gr em{font-style:normal;color:var(--pink)}
+#card .by{color:var(--teal);margin-top:18px}
+@media(orientation:landscape) and (max-height:560px){#slots i{flex-basis:44px}#say{top:62px}#word{bottom:2vh}#word span.w{font-size:88px}#card{width:min(94vw,720px);padding:12px 18px}#gr{grid-template-columns:repeat(8,1fr);margin-bottom:12px}#card p{margin-bottom:8px}#start h1{font-size:52px}#start{padding-top:14px}#go{width:76px;height:76px}}
+@media(orientation:landscape){#start{flex-direction:row;align-items:center;padding:0 2.5vw;background:linear-gradient(90deg,rgba(14,70,80,.6),rgba(14,70,80,0) 38%,rgba(14,70,80,0) 62%,rgba(14,70,80,.6))}#start>div{width:27vw}#start h1{font-size:clamp(38px,5.6vw,86px);text-shadow:0 2px 14px rgba(8,50,56,.6)}#start p{font-size:clamp(16px,2.2vw,26px)}#start .big{font-size:clamp(24px,3.4vw,40px)!important;padding:8px 34px 12px}}
+</style></head><body><canvas id="c"></canvas>
+<div id="slots" class="off"></div><div id="say" class="off" role="status"></div><div id="word" class="off"></div>
+<div id="ctl" class="off"><button id="go" aria-label="امشِ"><svg width="50" height="50" viewBox="0 0 50 50"><path fill="#e8336d" d="M15 6c5 0 7 6 6.500 12-.4 4-2 8-6 8s-6.500-4-7-8C8 12 10 6 15 6zm-4 23h8c.5 5-.5 9-4 9s-4.500-4-4-9zM35 13c5 0 7 6 6.500 12-.4 4-2 8-6 8s-6.500-4-7-8c-.5-6 1.500-12 6.500-12zm-4 23h8c.5 5-.5 9-4 9s-4.500-4-4-9z"/></svg></button>
+<button id="hint" aria-label="ساعدني"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1f8a8a" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="15" r="10"/><path d="M23 23l9 9"/></svg></button></div>
+<div id="start"><div><h1>نقطةُ <u>الباء</u><br>الضائعة</h1><p>هيا نبحث عنها في بيت الباء</p></div><div><div id="load"><i></i></div><button id="play" class="big" hidden>هيا نبدأ</button><div class="by">@thetamm.ae</div></div></div>
+<div id="end" class="off"><div id="card"><h2 class="b">أحسنتم</h2><p>عادت النقطة، وعرفنا كلمات حرف الباء</p><div id="gr"></div><button id="again" class="big">مرة ثانية</button><div class="by">@thetamm.ae</div></div></div>
+<script src="game.js"></script></body></html>
